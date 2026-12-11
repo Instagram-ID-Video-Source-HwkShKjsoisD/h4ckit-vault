@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H4CKIT VAULT — katalog tool security open source</title>
+<meta name="description" content="Katalog 50 tool keamanan open source dengan link unduh resmi, lisensi, dan perintah install. Tanpa mirror acak, tanpa registrasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b0e; --panel:#0d1519; --panel2:#111c22; --line:#1d2b34;
+  --fg:#d7e5ed; --dim:#6d8492; --grn:#35e08a; --cyn:#38d1f0; --red:#ff4d6d; --amb:#ffd166;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:14px/1.6 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(700px 400px at 15% -10%,rgba(53,224,138,.10),transparent 70%),
+    radial-gradient(700px 400px at 85% 0%,rgba(56,209,240,.07),transparent 70%);
+}
+.wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 18px}
+header{
+  position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);
+  background:rgba(7,11,14,.86); border-bottom:1px solid var(--line);
+}
+.hrow{max-width:1180px; margin:0 auto; padding:12px 18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.logo{font-weight:800; letter-spacing:.04em; font-size:15px; white-space:nowrap}
+.logo span{color:var(--grn)}
+.logo i{font-style:normal; color:var(--grn)}
+#q{
+  flex:1; min-width:200px; background:var(--panel2); border:1px solid var(--line);
+  border-radius:7px; color:var(--fg); padding:9px 12px; font:13px inherit; outline:none;
+}
+#q:focus{border-color:var(--grn); box-shadow:0 0 0 3px rgba(53,224,138,.12)}
+#q::placeholder{color:#48606d}
+.hero{padding:44px 0 10px}
+.hero h1{font-size:clamp(26px,5vw,44px); line-height:1.12; margin:0 0 12px; letter-spacing:-.02em}
+.hero h1 em{font-style:italic; color:var(--grn)}
+.hero p{color:var(--dim); max-width:62ch; margin:0 0 20px}
+.stats{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px}
+.stats b{
+  background:var(--panel); border:1px solid var(--line); border-radius:6px;
+  padding:5px 11px; font-size:11px; font-weight:600; color:var(--dim); letter-spacing:.03em;
+}
+.stats b.g{color:var(--grn); border-color:rgba(53,224,138,.32)}
+.chips{display:flex; gap:7px; flex-wrap:wrap; padding:22px 0 8px}
+.chip{
+  background:var(--panel); border:1px solid var(--line); color:var(--dim);
+  padding:6px 13px; border-radius:999px; font:600 11.5px inherit; cursor:pointer;
+  letter-spacing:.03em; transition:.15s;
+}
+.chip:hover{color:var(--fg); border-color:#2c4451}
+.chip.on{background:rgba(53,224,138,.12); border-color:var(--grn); color:var(--grn)}
+.grid{display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); padding:14px 0 40px}
+.card{
+  background:var(--panel); border:1px solid var(--line); border-radius:9px;
+  padding:14px; display:flex; flex-direction:column; gap:9px; transition:.15s; position:relative;
+}
+.card:hover{border-color:#2e4a58; transform:translateY(-2px)}
+.card h3{margin:0; font-size:14.5px; letter-spacing:-.01em}
+.card .cat{color:var(--cyn); font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:600}
+.card p{margin:0; color:var(--dim); font-size:12px; line-height:1.5; flex:1}
+.meta{display:flex; gap:6px; flex-wrap:wrap; font-size:10px; color:#5c7482}
+.meta span{border:1px solid var(--line); border-radius:4px; padding:2px 6px}
+.card .acts{display:flex; gap:7px}
+.btn{
+  background:var(--panel2); border:1px solid var(--line); color:var(--fg);
+  border-radius:6px; padding:7px 11px; font:600 11.5px inherit; cursor:pointer; transition:.15s;
+}
+.btn:hover{border-color:var(--grn); color:var(--grn)}
+.btn.pri{background:rgba(53,224,138,.13); border-color:rgba(53,224,138,.4); color:var(--grn); flex:1}
+.btn.pri:hover{background:rgba(53,224,138,.2)}
+.star{
+  position:absolute; top:11px; right:11px; background:none; border:none;
+  color:#3a4d59; font-size:15px; cursor:pointer; padding:0; line-height:1;
+}
+.star.on{color:var(--amb)}
+.star:hover{color:var(--amb)}
+.empty{grid-column:1/-1; text-align:center; color:var(--dim); padding:50px 0}
+footer{border-top:1px solid var(--line); color:var(--dim); font-size:12px; padding:26px 0 40px; line-height:1.75}
+footer b{color:var(--fg)}
+.modal{
+  position:fixed; inset:0; z-index:50; background:rgba(3,6,8,.8); backdrop-filter:blur(4px);
+  display:none; padding:20px; overflow:auto;
+}
+.modal.on{display:block}
+.sheet{
+  max-width:620px; margin:40px auto; background:var(--panel);
+  border:1px solid var(--line); border-radius:11px; padding:22px;
+}
+.sheet h2{margin:0 0 4px; font-size:20px}
+.sheet .cat{color:var(--cyn); font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:600}
+.sheet p{color:var(--dim); font-size:12.5px}
+.note{
+  background:rgba(255,209,102,.07); border:1px solid rgba(255,209,102,.3);
+  border-radius:7px; padding:10px 12px; font-size:11.5px; color:#e8d6a3; line-height:1.55; margin:14px 0;
+}
+pre{
+  background:#05080b; border:1px solid var(--line); border-radius:7px; padding:13px;
+  overflow-x:auto; font-size:12px; margin:0 0 12px; color:var(--grn); line-height:1.6;
+}
+.sheet .acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+.toast{
+  position:fixed; bottom:22px; left:50%; transform:translate(-50%,20px); z-index:80;
+  background:var(--grn); color:#04120a; font-weight:700; font-size:12.5px;
+  padding:10px 18px; border-radius:7px; opacity:0; transition:.22s; pointer-events:none;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+@media(max-width:560px){
+  .hero{padding:30px 0 6px}
+  .sheet{margin:12px auto; padding:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <div class="logo">⚡H4CKIT <span>VAULT</span></div>
+    <input id="q" placeholder="cari tool... (nmap, sqlmap, hashcat)" autocomplete="off" spellcheck="false">
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Gudang tool <em>siap pakai</em>.</h1>
+    <p>Katalog tool keamanan open source dengan link unduh resmi, lisensi, dan perintah install yang tinggal salin. Tidak ada mirror acak, tidak ada installer berbayar.</p>
+    <div class="stats">
+      <b class="g"><span id="count">0</span> tool</b>
+      <b>8 kategori</b>
+      <b>100% open source</b>
+      <b>tanpa registrasi</b>
+    </div>
+  </section>
+
+  <div class="chips" id="chips"></div>
+  <main><div class="grid" id="grid"></div></main>
+
+  <footer>
+    <b>H4CKIT VAULT</b> — portal unduh tool security. Semua tool milik pengembang masing-masing dan mengikuti lisensinya sendiri.<br>
+    Unduh dari halaman resmi, bandingkan SHA256 bila tersedia, scan installer baru di VirusTotal sebelum dijalankan.<br>
+    Gunakan hanya pada aset yang kamu punya izin.
+  </footer>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="mbody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS = ["Recon","Web","Password","Network","Active Directory","Exploit","Forensik","Toolkit"];
+const R = "https://github.com/";
+const data = [
+ ["nmap","Recon","Linux · Win · macOS","GPL-2.0","nmap/nmap","Pemindai port dan service detection, standar de facto untuk recon awal.","sudo apt install nmap"],
+ ["masscan","Recon","Linux · Win · macOS","AGPL-3.0","robertdavidgraham/masscan","Scanner port secepat internet, cocok untuk sapuan rentang IP besar.","sudo apt install masscan"],
+ ["amass","Recon","Linux · Win · macOS","Apache-2.0","owasp-amass/amass","Pemetaan attack surface dan enumerasi subdomain milik OWASP.","go install github.com/owasp-amass/amass/v4/cmd/amass@master"],
+ ["subfinder","Recon","Linux · macOS","MIT","projectdiscovery/subfinder","Enumerasi subdomain pasif dari puluhan sumber, hasil bersih.","go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest"],
+ ["httpx","Recon","Linux · macOS","MIT","projectdiscovery/httpx","Probe HTTP massal: status, judul, TLS, CDN, dan teknologi.","go install github.com/projectdiscovery/httpx/cmd/httpx@latest"],
+ ["naabu","Recon","Linux · macOS","MIT","projectdiscovery/naabu","Port scanner cepat berbasis SYN/CONNECT untuk pipeline recon.","go install github.com/projectdiscovery/naabu/v2/cmd/naabu@latest"],
+ ["theHarvester","Recon","Linux · Win · macOS","GPL-2.0","laramies/theHarvester","Kumpulkan email, host, dan nama karyawan dari sumber publik.","git clone "+R+"laramies/theHarvester && pipx install ."],
+
+ ["sqlmap","Web","Linux · Win · macOS","GPL-2.0","sqlmapproject/sqlmap","Deteksi dan eksploitasi SQL injection otomatis, ratusan DBMS didukung.","git clone "+R+"sqlmapproject/sqlmap && python3 sqlmap/sqlmap.py"],
+ ["nuclei","Web","Linux · Win · macOS","MIT","projectdiscovery/nuclei","Scanner berbasis template YAML untuk CVE, misconfig, dan exposure.","go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest"],
+ ["ffuf","Web","Linux · Win · macOS","MIT","ffuf/ffuf","Fuzzer web cepat untuk direktori, parameter, dan virtual host.","go install github.com/ffuf/ffuf/v2@latest"],
+ ["gobuster","Web","Linux · Win · macOS","Apache-2.0","OJ/gobuster","Brute force direktori, DNS, dan vhost dengan output rapi.","go install github.com/OJ/gobuster/v3@latest"],
+ ["feroxbuster","Web","Linux · Win · macOS","MIT","epi052/feroxbuster","Content discovery rekursif dan paralel, penemuan otomatis.","curl -sL "+R+"epi052/feroxbuster/raw/main/install.sh | bash"],
+ ["dirsearch","Web","Linux · Win · macOS","GPL-2.0","maurosoria/dirsearch","Brute force path web dengan wordlist bawaan dan ekstensi cerdas.","git clone "+R+"maurosoria/dirsearch && pip3 install -r dirsearch/requirements.txt"],
+ ["dalfox","Web","Linux · macOS","MIT","hahwul/dalfox","Scanner dan parameter analyzer XSS dengan verifikasi payload.","go install github.com/hahwul/dalfox/v2@latest"],
+
+ ["hashcat","Password","Linux · Win · macOS","MIT","hashcat/hashcat","Crack hash GPU/CPU, mode tercepat dan paling lengkap.","sudo apt install hashcat"],
+ ["john","Password","Linux · Win · macOS","GPL-2.0","openwall/john","John the Ripper, cracker password klasik dengan banyak format hash.","sudo apt install john"],
+ ["hydra","Password","Linux · Win · macOS","AGPL-3.0","vanhauser-thc/thc-hydra","Brute force login online untuk 50+ protokol.","sudo apt install hydra"],
+ ["medusa","Password","Linux · macOS","GPL-2.0","jmk-foofus/medusa","Brute force login paralel, modul luas dan ringan.","sudo apt install medusa"],
+ ["patator","Password","Linux · macOS","GPL-2.0","lanjelot/patator","Brute force modular berbasis Python, sulit diblokir pola tetap.","git clone "+R+"lanjelot/patator && pip3 install -r patator/requirements.txt"],
+ ["cewl","Password","Linux · macOS","GPL-2.0","digininja/CeWL","Bangun wordlist dari kata-kata di situs target.","gem install cewl"],
+
+ ["wireshark","Network","Linux · Win · macOS","GPL-2.0","wireshark/wireshark","Analisis paket dengan dissector untuk ribuan protokol.","sudo apt install wireshark"],
+ ["tcpdump","Network","Linux · macOS","BSD-3-Clause","the-tcpdump-group/tcpdump","Tangkap dan filter paket dari CLI, ada di hampir semua distro.","sudo apt install tcpdump"],
+ ["bettercap","Network","Linux · macOS","GPL-3.0","bettercap/bettercap","MITM framework: ARP spoof, DNS spoof, sniff, dan injeksi.","sudo apt install bettercap"],
+ ["Responder","Network","Linux","GPL-3.0","lgandx/Responder","Poison LLMNR/NBT-NS/MDNS untuk menangkap hash NetNTLM di LAN.","git clone "+R+"lgandx/Responder && python3 Responder/Responder.py -I eth0"],
+ ["mitmproxy","Network","Linux · Win · macOS","MIT","mitmproxy/mitmproxy","Proxy HTTPS interaktif dengan UI terminal dan web.","pipx install mitmproxy"],
+ ["scapy","Network","Linux · Win · macOS","GPL-2.0","secdev/scapy","Manipulasi paket serba bisa, dari forging sampai sniffing.","pipx install scapy"],
+
+ ["impacket","Active Directory","Linux · Win · macOS","Apache-2.0","fortra/impacket","Koleksi kelas Python untuk protokol Windows dan serangan AD.","pipx install impacket"],
+ ["BloodHound","Active Directory","Linux · Win · macOS","GPL-3.0","SpecterOps/BloodHound","Petakan jalur serangan AD lewat graf relasi akun dan izin.","curl -L "+R+"SpecterOps/BloodHound/releases/latest/download/bloodhound.zip -o bh.zip"],
+ ["NetExec","Active Directory","Linux · macOS","BSD-2-Clause","Pennyw0rth/NetExec","Penerus CrackMapExec: sapu jaringan Windows, SMB, WinRM, LDAP.","pipx install netexec"],
+ ["kerbrute","Active Directory","Linux · Win · macOS","Apache-2.0","ropnop/kerbrute","Enumerasi user dan spray password lewat Kerberos, tanpa noise logon.","go install github.com/ropnop/kerbrute@latest"],
+ ["Rubeus","Active Directory","Win","BSD-3-Clause","GhostPack/Rubeus","Toolkit Kerberos untuk AS-REP roasting dan ticket abuse.","git clone "+R+"GhostPack/Rubeus && msbuild Rubeus/Rubeus.sln"],
+ ["mimikatz","Active Directory","Win","Apache-2.0","gentilkiwi/mimikatz","Ambil kredensial dari memori LSASS dan tiket Kerberos.","git clone "+R+"gentilkiwi/mimikatz"],
+
+ ["Metasploit","Exploit","Linux · Win · macOS","BSD-3-Clause","rapid7/metasploit-framework","Framework eksploitasi dengan ribuan modul dan payload.","curl -sL "+R+"rapid7/metasploit-framework/raw/master/scripts/msfupdate.erb | bash"],
+ ["pwntools","Exploit","Linux · macOS","MIT","Gallopsled/pwntools","Framework eksploitasi binary untuk pengembangan pwn cepat.","pipx install pwntools"],
+ ["GEF","Exploit","Linux","MIT","hugsy/gef","Ekstensi GDB untuk debugging eksploitasi dan analisis heap.","bash -c \"$(curl -fsSL "+R+"hugsy/gef/raw/main/gef.sh)\""],
+ ["pwndbg","Exploit","Linux","GPL-3.0","pwndbg/pwndbg","Plugin GDB dengan tampilan memori, register, dan stack otomatis.","git clone "+R+"pwndbg/pwndbg && cd pwndbg && ./setup.sh"],
+ ["ropper","Exploit","Linux · Win · macOS","BSD-2-Clause","wasmuth/ropper","Cari gadget ROP/RISC di binary, pengganti ROPgadget.","pipx install ropper"],
+ ["radare2","Exploit","Linux · Win · macOS","LGPL-3.0","radareorg/radare2","Reverse engineering dan analisis binary dari CLI.","git clone "+R+"radareorg/radare2 && radare2/sys/install.sh"],
+
+ ["Volatility 3","Forensik","Linux · Win · macOS","GPL-2.0","volatilityfoundation/volatility3","Analisis RAM dump: proses, koneksi, artefak malware.","pipx install volatility3"],
+ ["Autopsy","Forensik","Linux · Win · macOS","Apache-2.0","sleuthkit/autopsy","Platform forensik disk dengan GUI dan timeline.","curl -L "+R+"sleuthkit/autopsy/releases/latest/download/autopsy.zip -o autopsy.zip"],
+ ["The Sleuth Kit","Forensik","Linux · Win · macOS","IPL-1.0","sleuthkit/sleuthkit","Toolkit CLI untuk analisis image disk dan file system.","sudo apt install sleuthkit"],
+ ["binwalk","Forensik","Linux · macOS","MIT","ReFirmLabs/binwalk","Deteksi dan ekstrak file tertanam di dalam firmware.","sudo apt install binwalk"],
+ ["exiftool","Forensik","Linux · Win · macOS","Artistic-2.0","exiftool/exiftool","Baca, tulis, dan bersihkan metadata di ratusan format file.","sudo apt install libimage-exiftool-perl"],
+ ["TestDisk","Forensik","Linux · Win · macOS","GPL-2.0","cgsecurity/testdisk","Pulihkan partisi hilang dan file yang terhapus.","sudo apt install testdisk"],
+
+ ["SecLists","Toolkit","Linux · Win · macOS","MIT","danielmiessler/SecLists","Kumpulan wordlist terbesar: user, password, direktori, payload.","git clone "+R+"danielmiessler/SecLists"],
+ ["PayloadsAllTheThings","Toolkit","Linux · Win · macOS","MIT","swisskyrepo/PayloadsAllTheThings","Referensi payload dan bypass untuk hampir semua kelas celah.","git clone "+R+"swisskyrepo/PayloadsAllTheThings"],
+ ["GTFOBins","Toolkit","Linux","GPL-3.0","GTFOBins/GTFOBins.github.io","Cara lolos dari sandbox lewat binary sistem yang salah konfigurasi.","git clone "+R+"GTFOBins/GTFOBins.github.io"],
+ ["HackTricks","Toolkit","Linux · Win · macOS","CC-BY-SA-4.0","HackTricks-wiki/hacktricks","Wiki metodologi pentest untuk web, cloud, AD, dan mobile.","git clone "+R+"HackTricks-wiki/hacktricks"],
+ ["nuclei-templates","Toolkit","Linux · Win · macOS","MIT","projectdiscovery/nuclei-templates","Ribuan template siap pakai untuk scanner nuclei.","nuclei -update-templates"],
+ ["linux-exploit-suggester","Toolkit","Linux","GPL-2.0","mzet-/linux-exploit-suggester","Cocokkan kernel Linux dengan CVE local privilege escalation.","curl -O "+R+"mzet-/linux-exploit-suggester/raw/master/linux-exploit-suggester.sh"]
+].map(([name,cat,plat,lic,repo,desc,cmd])=>({name,cat,plat,lic,repo,desc,cmd}));
+
+const grid=document.getElementById("grid"), chips=document.getElementById("chips"),
+      q=document.getElementById("q"), count=document.getElementById("count"),
+      modal=document.getElementById("modal"), mbody=document.getElementById("mbody"),
+      toast=document.getElementById("toast");
+
+let active="Semua", saved=new Set(JSON.parse(localStorage.getItem("hv_saved")||"[]"));
+
+["Semua",...CATS,"★ Tersimpan"].forEach(c=>{
+  const b=document.createElement("button");
+  b.className="chip"+(c===active?" on":""); b.textContent=c;
+  b.onclick=()=>{active=c; [...chips.children].forEach(x=>x.classList.toggle("on",x===b)); render();};
+  chips.append(b);
+});
+
+function copy(txt,msg){
+  navigator.clipboard.writeText(txt).then(()=>{
+    toast.textContent=msg; toast.classList.add("on");
+    setTimeout(()=>toast.classList.remove("on"),1600);
+  });
+}
+
+function render(){
+  const term=q.value.trim().toLowerCase();
+  const list=data.filter(t=>{
+    if(active==="★ Tersimpan"&&!saved.has(t.name)) return false;
+    if(active!=="Semua"&&active!=="★ Tersimpan"&&t.cat!==active) return false;
+    return !term||(t.name+" "+t.desc+" "+t.cat).toLowerCase().includes(term);
+  });
+  count.textContent=list.length;
+  grid.textContent="";
+  if(!list.length){
+    const e=document.createElement("div");
+    e.className="empty"; e.textContent="tidak ada hasil untuk \""+q.value.trim()+"\"";
+    grid.append(e); return;
+  }
+  for(const t of list){
+    const c=document.createElement("article"); c.className="card";
+    const s=document.createElement("button");
+    s.className="star"+(saved.has(t.name)?" on":"");
+    s.textContent=saved.has(t.name)?"★":"☆"; s.title="simpan";
+    s.onclick=()=>{
+      saved.has(t.name)?saved.delete(t.name):saved.add(t.name);
+      localStorage.setItem("hv_saved",JSON.stringify([...saved])); render();
+    };
+    const cat=document.createElement("div"); cat.className="cat"; cat.textContent=t.cat;
+    const h=document.createElement("h3"); h.textContent=t.name;
+    const p=document.createElement("p"); p.textContent=t.desc;
+    const m=document.createElement("div"); m.className="meta";
+    for(const v of [t.plat,t.lic]){const sp=document.createElement("span"); sp.textContent=v; m.append(sp);}
+    const a=document.createElement("div"); a.className="acts";
+    const b1=document.createElement("button"); b1.className="btn pri"; b1.textContent="Detail";
+    b1.onclick=()=>open(t);
+    const b2=document.createElement("button"); b2.className="btn"; b2.textContent="Salin";
+    b2.onclick=()=>copy(t.cmd,"perintah disalin");
+    a.append(b1,b2); c.append(s,cat,h,p,m,a); grid.append(c);
+  }
+}
+
+function open(t){
+  mbody.textContent="";
+  const cat=document.createElement("div"); cat.className="cat"; cat.textContent=t.cat;
+  const h=document.createElement("h2"); h.textContent=t.name;
+  const p=document.createElement("p"); p.textContent=t.desc;
+  const n=document.createElement("div"); n.className="note";
+  n.textContent="Lisensi "+t.lic+" · platform: "+t.plat+". Unduh hanya dari repo resmi di bawah, lalu bandingkan SHA256 bila tersedia.";
+  const pre=document.createElement("pre"); pre.textContent=t.cmd;
+  const acts=document.createElement("div"); acts.className="acts";
+  const c1=document.createElement("button"); c1.className="btn pri"; c1.textContent="Salin perintah";
+  c1.onclick=()=>copy(t.cmd,"perintah disalin");
+  const c2=document.createElement("a"); c2.className="btn"; c2.textContent="Repo sumber";
+  c2.href=R+t.repo; c2.target="_blank"; c2.rel="noopener";
+  const c3=document.createElement("a"); c3.className="btn"; c3.textContent="Halaman rilis";
+  c3.href=R+t.repo+"/releases"; c3.target="_blank"; c3.rel="noopener";
+  const c4=document.createElement("button"); c4.className="btn"; c4.textContent="Tutup";
+  c4.onclick=close;
+  acts.append(c1,c2,c3,c4); mbody.append(cat,h,p,n,pre,acts);
+  modal.classList.add("on"); c1.focus();
+}
+
+function close(){ modal.classList.remove("on"); }
+modal.onclick=e=>{ if(e.target===modal) close(); };
+q.oninput=render;
+addEventListener("keydown",e=>{
+  if(e.key==="Escape") close();
+  if(e.key==="/"&&document.activeElement!==q){ e.preventDefault(); q.focus(); }
+});
+render();
+</script>
+</body>
+</html>
